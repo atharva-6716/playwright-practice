@@ -28,13 +28,18 @@ export default defineConfig({
   open: 'never'
 }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    /* Base URL to use in actions like `await page.goto('')`. */
-    // baseURL: 'http://localhost:3000',
+  
+use: {
+  /* Capture screenshots only when tests fail */
+  screenshot: 'only-on-failure',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-  },
+  /* Record videos and retain them only when tests fail */
+  video: 'retain-on-failure',
+
+  /* Capture trace files when tests fail */
+  trace: 'retain-on-failure',
+},
+
 
   /* Configure projects for major browsers */
   projects: [
